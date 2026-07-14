@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고교학점제 성과 분석 종단연구 학생 패널 모집</title>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+        :root {
+            --primary-color: #0b5fcc;
+            --primary-dark: #063f8c;
+            --bg-sky-1: #d6ecff;
+            --bg-sky-2: #f0f8ff;
+            --text-main: #2b2f36;
+            --text-muted: #667085;
+            --card-bg: #ffffff;
+            --accent-red: #ff5c6c;
+            --accent-yellow: #ffd23f;
+            --accent-green: #3fb27f;
+            --accent-orange: #ff9f43;
+            --accent-pink: #ff8fab;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Pretendard', sans-serif;
+        }
+
+        body {
+            position: relative;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, var(--bg-sky-1) 0%, var(--bg-sky-2) 45%, #eef7ff 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* 배경 구름 & 나뭇잎 장식 */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.7);
+            filter: blur(2px);
+            z-index: 0;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        body::before {
+            width: 220px;
+            height: 90px;
+            top: 8%;
+            left: -60px;
+            box-shadow: 140px 40px 0 -10px rgba(255,255,255,0.55),
+                        260px -10px 0 -20px rgba(255,255,255,0.5);
+        }
+
+        body::after {
+            width: 180px;
+            height: 70px;
+            bottom: 10%;
+            right: -50px;
+            box-shadow: -160px 30px 0 -15px rgba(255,255,255,0.55);
+            animation-delay: -6s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-14px); }
+        }
+
+        .leaf {
+            position: fixed;
+            font-size: 70px;
+            opacity: 0.35;
+            z-index: 0;
+            filter: hue-rotate(0deg);
+        }
+        .leaf.top-left { top: -10px; left: -10px; transform: rotate(-15deg); }
+        .leaf.top-right { top: -15px; right: -15px; transform: scaleX(-1) rotate(-15deg); }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 880px;
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px rgba(11, 95, 204, 0.18), 0 4px 14px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+
+        .header {
+            position: relative;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 48px 30px 40px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '✨';
+            position: absolute;
+            font-size: 2rem;
+            top: 18px;
+            left: 24px;
+            opacity: 0.8;
+        }
+
+        .header::after {
+            content: '✨';
+            position: absolute;
+            font-size: 1.4rem;
+            bottom: 18px;
+            right: 30px;
+            opacity: 0.8;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            word-break: keep-all;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+
+        .header h1 .hl-red {
+            color: var(--accent-red);
+        }
+
+        .header h1 .hl-yellow {
+            background: var(--accent-yellow);
+            color: var(--primary-dark);
+            padding: 2px 8px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: #ffe9a8;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 8px 20px;
+            border-radius: 999px;
+            word-break: keep-all;
+        }
+
+        .main-copy {
+            text-align: center;
+            padding: 30px 24px;
+            background-color: #f8faff;
+            border-bottom: 1px solid #eef1f8;
+        }
+
+        .main-copy p:first-child {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            word-break: keep-all;
+        }
+
+        .main-copy p:last-child {
+            color: var(--text-muted);
+            word-break: keep-all;
+        }
+
+        .content {
+            padding: 34px 36px 40px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 22px;
+        }
+
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+        .icon-badge.blue   { background: #e4f0ff; }
+        .icon-badge.orange { background: #fff1e0; }
+        .icon-badge.green  { background: #e4f8ee; }
+        .icon-badge.pink   { background: #ffe9ee; }
+
+        .card {
+            background: #fdfdff;
+            border: 1px solid #eef0f5;
+            border-radius: 16px;
+            padding: 22px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(11, 95, 204, 0.08);
+        }
+
+        .card.border-blue   { border-left: 4px solid var(--primary-color); }
+        .card.border-orange { border-left: 4px solid var(--accent-orange); }
+        .card.border-green  { border-left: 4px solid var(--accent-green); }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li {
+            position: relative;
+            padding-left: 15px;
+            margin-bottom: 8px;
+            word-break: keep-all;
+        }
+
+        ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .highlight {
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        .benefit-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #00c73c, #00a838);
+            color: white;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin-right: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .apply-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #fff9e6 0%, #fff4d6 100%);
+            border: 2px solid var(--accent-yellow);
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .apply-section.is-full {
+            background: linear-gradient(135deg, #f2f3f5 0%, #e7e9ee 100%);
+            border-color: #c7cad1;
+        }
+
+        .apply-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 18px;
+            background: linear-gradient(135deg, var(--accent-red), #ff3355);
+            color: white;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-decoration: none;
+            padding: 14px 26px;
+            border-radius: 999px;
+            box-shadow: 0 8px 20px rgba(255, 92, 108, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 26px rgba(255, 92, 108, 0.45);
+        }
+
+        .cta-button.is-full {
+            background: #b0b6c0;
+            color: #f3f4f6;
+            box-shadow: none;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .full-notice {
+            margin-top: 14px;
+            font-weight: 700;
+            color: #9a4b1f;
+            background: #ffe9d6;
+            border: 1px solid #ffcda3;
+            padding: 10px 14px;
+            border-radius: 10px;
+            word-break: keep-all;
+        }
+
+        .progress-wrap {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            margin: 16px 0 4px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #eef0f5;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-color), #4d8ef0);
+            border-radius: 999px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            word-break: keep-all;
+        }
+
+        .progress-wrap.is-full .progress-fill {
+            background: linear-gradient(90deg, #9098a5, #b0b6c0);
+        }
+
+        .progress-wrap.is-full .progress-text {
+            color: #9a4b1f;
+        }
+
+        .qr-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .qr-code {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            background-color: #fff;
+            border: 2px solid var(--accent-yellow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+        }
+
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .qr-full {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.95);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #9a4b1f;
+        }
+
+        .qr-full[hidden] {
+            display: none;
+        }
+
+        .qr-caption {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .notice {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            word-break: keep-all;
+        }
+
+        footer.foot-note {
+            text-align: center;
+            padding: 18px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: #f8faff;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header h1 { font-size: 1.5rem; }
+            .content { padding: 26px 20px 32px; }
+            .leaf { font-size: 46px; }
+        }
+    </style>
+</head>
+<body>
+
+<span class="leaf top-left">🍃</span>
+<span class="leaf top-right">🍃</span>
+
+<div class="container">
+    <header class="header">
+        <h1>우리들의 <span class="hl-red">목소리</span>로 바꾸는<br><span class="hl-yellow">미래의 고등학교!</span></h1>
+        <span class="badge-pill">✨ 고교학점제 성과 분석 종단연구 학생 패널 모집 ✨</span>
+    </header>
+
+    <div class="main-copy">
+        <p>"1학년 때부터 졸업할 때까지, 고교학점제를 직접 겪어본 여러분의 진짜 이야기가 필요합니다!"</p>
+        <p>대한민국 교육 정책 수립에 참여하고, 매번 달콤한 간식 혜택도 받아 가세요!</p>
+    </div>
+
+    <div class="content">
+        <div class="grid-2">
+            <!-- 핵심 요약 -->
+            <div class="card border-blue">
+                <div class="section-title"><span class="icon-badge blue">📌</span>핵심 요약</div>
+                <ul>
+                    <li><strong>모집 대상:</strong> 1학년 학생 <span class="highlight">선착순 50명</span></li>
+                    <li><strong>참여 기간:</strong> 3년간(2026년~2028년) 총 6회 조사<br>(1년에 딱 2번!)</li>
+                    <li><strong>소요 시간:</strong> 회당 약 20분 내외의 간편한 온라인 설문</li>
+                </ul>
+            </div>
+
+            <!-- 특별한 참여 혜택 -->
+            <div class="card border-orange">
+                <div class="section-title"><span class="icon-badge orange">🎁</span>특별한 참여 혜택</div>
+                <p><span class="benefit-tag">GS25</span>설문에 참여할 때마다<br><strong>편의점 기프티콘 100% 전원 증정!</strong> 🍫🥤</p>
+                <p class="notice">(※ 3년 동안 성실히 참여하면 총 6번의 기프티콘을 받으실 수 있습니다!)</p>
+            </div>
+        </div>
+
+        <!-- 안심하세요 -->
+        <div class="card border-green">
+            <div class="section-title"><span class="icon-badge green">🔒</span>안심하세요!</div>
+            <p>여러분의 개인정보와 응답 내용은 개인정보 보호법 및 통계법 제33조에 의거하여 철저히 보호됩니다.<br>설문 결과는 개인 식별이 불가능한 통계 형태로만 처리되니 안심하고 솔직하게 참여해 주세요!</p>
+        </div>
+
+        <!-- 지금 바로 신청하기 -->
+        <div class="card apply-section" id="apply-section">
+            <div class="apply-info">
+                <div class="section-title"><span class="icon-badge pink">👇</span>지금 바로 신청하기</div>
+                <ul>
+                    <li><strong>신청 기간:</strong> <span class="highlight">7월 14일(화) ~ 7월 15일(수)</span><br><span class="notice">(인원 마감 시 조기 종료)</span></li>
+                    <li><strong>설문조사 기간:</strong> 개별 안내</li>
+                    <li><strong>신청 방법:</strong> 아래 버튼 클릭 또는 QR코드 스캔!!</li>
+                </ul>
+                <div class="progress-wrap" id="progress-wrap">
+                    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                    <p class="progress-text" id="progress-text"></p>
+                </div>
+                <a id="apply-cta" class="cta-button" href="https://docs.google.com/forms/d/e/1FAIpQLScUpIE1s3GZZyjepZq7X3TA2FvetbduE4hlURKsHZl3y7y8Yg/viewform?usp=sharing&ouid=116565760996614686373" target="_blank" rel="noopener noreferrer">📝 학생 패널 신청하기</a>
+                <p id="full-notice" class="full-notice" hidden>🙏 선착순 50명 모집이 마감되었습니다. 관심 가져주셔서 감사합니다!</p>
+            </div>
+            <div class="qr-wrap">
+                <div class="qr-code" id="qr-box">
+                    <img id="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2Fe%2F1FAIpQLScUpIE1s3GZZyjepZq7X3TA2FvetbduE4hlURKsHZl3y7y8Yg%2Fviewform%3Fusp%3Dsharing%26ouid%3D116565760996614686373" alt="학생 패널 신청 QR코드" width="150" height="150">
+                    <div id="qr-full" class="qr-full" hidden>마감</div>
+                </div>
+                <p class="qr-caption" id="qr-caption">QR코드 스캔하고 신청하기</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="foot-note">© 고교학점제 성과 분석 종단연구 · 학생 패널 모집 안내</footer>
+</div>
+
+<script>
+(function () {
+    // 아래 URL을 Google Apps Script 웹 앱 배포 URL로 교체하세요 (배포 방법은 대화 참고)
+    var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxo_bIOKtTPEFWHWY2MoZjKFxghqZAw2dQD6F-AyCZ9kfLOpT4_QQ-KOXd7wZaXi7tgCA/exec';
+    var RECRUIT_LIMIT = 50;
+
+    if (!SCRIPT_URL || SCRIPT_URL.indexOf('PASTE_') === 0) return;
+
+    fetch(SCRIPT_URL)
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+            var count = data && typeof data.count === 'number' ? data.count : null;
+
+            if (count !== null) {
+                var pct = Math.max(0, Math.min(100, Math.round((count / RECRUIT_LIMIT) * 100)));
+                var progressWrap = document.getElementById('progress-wrap');
+                var progressText = document.getElementById('progress-text');
+
+                document.getElementById('progress-fill').style.width = pct + '%';
+                progressWrap.style.display = 'flex';
+
+                if (count >= RECRUIT_LIMIT) {
+                    progressWrap.classList.add('is-full');
+                    progressText.textContent = '🙏 선착순 ' + RECRUIT_LIMIT + '명 신청이 마감되었습니다';
+                } else {
+                    progressText.textContent = '🔥 현재 ' + count + '명 / ' + RECRUIT_LIMIT + '명 신청 완료 (' + (RECRUIT_LIMIT - count) + '명 남음)';
+                }
+            }
+
+            if (count === null || count < RECRUIT_LIMIT) return;
+
+            document.getElementById('apply-section').classList.add('is-full');
+
+            var cta = document.getElementById('apply-cta');
+            cta.classList.add('is-full');
+            cta.removeAttribute('href');
+            cta.setAttribute('aria-disabled', 'true');
+            cta.textContent = '🙏 신청이 마감되었습니다';
+
+            document.getElementById('full-notice').hidden = false;
+
+            document.getElementById('qr-img').style.visibility = 'hidden';
+            document.getElementById('qr-full').hidden = false;
+            document.getElementById('qr-caption').textContent = '선착순 50명 마감되었습니다';
+        })
+        .catch(function () {
+            // 마감 여부를 확인하지 못하면 기존 신청 링크를 그대로 보여줍니다.
+        });
+})();
+</script>
+
+</body>
+</html>
